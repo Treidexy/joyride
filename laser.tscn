@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://djnaldffma15o"]
+
+[ext_resource type="Script" uid="uid://n0hibibxw32s" path="res://laser.gd" id="1_fn5yt"]
+
+[sub_resource type="Gradient" id="Gradient_oes6l"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fn5yt"]
+gradient = SubResource("Gradient_oes6l")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6vqwg"]
+size = Vector2(120, 20)
+
+[node name="Laser" type="Area2D"]
+script = ExtResource("1_fn5yt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2.6226e-06, 3.57628e-07)
+scale = Vector2(0.468, 20)
+texture = SubResource("GradientTexture1D_fn5yt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_6vqwg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

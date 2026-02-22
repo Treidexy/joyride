@@ -1,0 +1,99 @@
+[gd_scene load_steps=9 format=3 uid="uid://ddvo43rk835gd"]
+
+[ext_resource type="Script" uid="uid://bm2mi68axwst4" path="res://spawner.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://s1qgexeb1jbw" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bp4fbk0b30pmi" path="res://coin.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://bp2hmtyqjeh4n" path="res://playagain.gd" id="4_1bvp3"]
+
+[sub_resource type="Gradient" id="Gradient_0xm2m"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h2yge"]
+gradient = SubResource("Gradient_0xm2m")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0xm2m"]
+distance = -162.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ig7tw"]
+normal = Vector2(0, 1)
+distance = -162.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Spawner" type="Node" parent="."]
+script = ExtResource("1_h2yge")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-1.4782e-05, 1.2815e-05)
+scale = Vector2(2.25, 324)
+texture = SubResource("GradientTexture1D_h2yge")
+
+[node name="Player" parent="." node_paths=PackedStringArray("score_label", "death_screen") instance=ExtResource("1_ig7tw")]
+z_index = 1
+position = Vector2(-175, -100)
+score_label = NodePath("../CanvasLayer/RichTextLabel")
+death_screen = NodePath("../CanvasLayer/DeathScreen")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_0xm2m")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_ig7tw")
+
+[node name="Node2D" parent="." instance=ExtResource("3_h2yge")]
+position = Vector2(-36, -26)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer"]
+modulate = Color(0, 0, 0, 1)
+offset_right = 457.0
+offset_bottom = 116.0
+theme_override_font_sizes/normal_font_size = 64
+text = "$0"
+fit_content = true
+
+[node name="DeathScreen" type="CanvasLayer" parent="CanvasLayer"]
+visible = false
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/DeathScreen"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -44.0
+offset_right = 152.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "You Died"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/DeathScreen" node_paths=PackedStringArray("death_screen")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 43.0
+offset_right = 89.0
+offset_bottom = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play Again"
+script = ExtResource("4_1bvp3")
+death_screen = NodePath("..")
+
+[connection signal="pressed" from="CanvasLayer/DeathScreen/Button" to="CanvasLayer/DeathScreen/Button" method="_on_pressed"]

@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://bp4fbk0b30pmi"]
+
+[ext_resource type="Script" uid="uid://ccve44etkxbu4" path="res://coin.gd" id="1_d5gmh"]
+
+[sub_resource type="Gradient" id="Gradient_6qpsl"]
+offsets = PackedFloat32Array(0, 0.883117, 1)
+colors = PackedColorArray(1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d5gmh"]
+gradient = SubResource("Gradient_6qpsl")
+fill = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0t63x"]
+
+[node name="Node2D" type="Area2D"]
+script = ExtResource("1_d5gmh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(5.5, 5.5)
+scale = Vector2(0.171875, 0.171875)
+texture = SubResource("GradientTexture2D_d5gmh")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(-5.5, 5.5)
+rotation = 1.5708
+scale = Vector2(0.171875, 0.171875)
+texture = SubResource("GradientTexture2D_d5gmh")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(5.5, -5.5)
+scale = Vector2(0.171875, -0.172)
+texture = SubResource("GradientTexture2D_d5gmh")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(-5.5, -5.5)
+rotation = -1.5708
+scale = Vector2(0.171875, -0.172)
+texture = SubResource("GradientTexture2D_d5gmh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_0t63x")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
